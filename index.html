@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>브롤스타즈 티어 계산기 PRO</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#1b1f2a;
+color:white;
+text-align:center;
+}
+
+.container{
+width:600px;
+margin:40px auto;
+background:#2a2f45;
+padding:30px;
+border-radius:15px;
+}
+
+h1{
+color:#ffcc00;
+}
+
+select,input{
+padding:10px;
+margin:10px;
+width:200px;
+border-radius:8px;
+border:none;
+}
+
+button{
+padding:12px 25px;
+background:#ffcc00;
+border:none;
+font-size:16px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.result{
+font-size:24px;
+margin-top:20px;
+}
+
+table{
+margin-top:30px;
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #555;
+padding:8px;
+}
+
+th{
+background:#444;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>🎮 브롤스타즈 티어 계산기</h1>
+
+<select id="brawler">
+<option>Shelly</option>
+<option>Colt</option>
+<option>Bull</option>
+<option>Brock</option>
+<option>Poco</option>
+<option>Jessie</option>
+<option>Spike</option>
+<option>Leon</option>
+<option>Crow</option>
+<option>Edgar</option>
+<option>Fang</option>
+<option>Mortis</option>
+<option>Stu</option>
+<option>Surge</option>
+</select>
+
+<br>
+
+<select id="mode">
+<option value="gem">젬그랩</option>
+<option value="showdown">쇼다운</option>
+<option value="brawlball">브롤볼</option>
+<option value="knockout">녹아웃</option>
+<option value="heist">하이스트</option>
+</select>
+
+<br>
+
+<input id="winrate" type="number" placeholder="승률 (%) 입력">
+
+<br>
+
+<button onclick="calculateTier()">티어 계산</button>
+
+<div class="result" id="result"></div>
+
+<h2>추천 브롤러</h2>
+<div id="recommend"></div>
+
+<h2>브롤러 티어 랭킹</h2>
+
+<table>
+
+<tr>
+<th>브롤러</th>
+<th>티어</th>
+</tr>
+
+<tr><td>Spike</td><td>S</td></tr>
+<tr><td>Leon</td><td>S</td></tr>
+<tr><td>Crow</td><td>S</td></tr>
+<tr><td>Fang</td><td>A</td></tr>
+<tr><td>Surge</td><td>A</td></tr>
+<tr><td>Mortis</td><td>B</td></tr>
+<tr><td>Shelly</td><td>B</td></tr>
+<tr><td>Colt</td><td>B</td></tr>
+<tr><td>Bull</td><td>C</td></tr>
+
+</table>
+
+</div>
+
+
+<script>
+
+function calculateTier(){
+
+let winrate=document.getElementById("winrate").value
+let tier=""
+
+if(winrate>=75){
+tier="S 티어 🔥"
+}
+else if(winrate>=65){
+tier="A 티어 ⭐"
+}
+else if(winrate>=55){
+tier="B 티어 👍"
+}
+else{
+tier="C 티어 😅"
+}
+
+document.getElementById("result").innerHTML="예상 티어 : "+tier
+
+recommendBrawler(tier)
+
+}
+
+function recommendBrawler(tier){
+
+let recommend=""
+
+if(tier.includes("S")){
+recommend="추천 브롤러 : Spike, Leon, Crow"
+}
+else if(tier.includes("A")){
+recommend="추천 브롤러 : Fang, Surge"
+}
+else if(tier.includes("B")){
+recommend="추천 브롤러 : Shelly, Colt"
+}
+else{
+recommend="추천 브롤러 : Bull"
+}
+
+document.getElementById("recommend").innerHTML=recommend
+
+}
+
+</script>
+
+
+</body>
+</html>
